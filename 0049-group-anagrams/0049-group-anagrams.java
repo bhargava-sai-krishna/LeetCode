@@ -1,29 +1,22 @@
 class Solution {
     private String generateKey(String s) {
-        char[] chars = s.toCharArray();
-        Arrays.sort(chars);
-        return new String(chars);
-    }
+        int[] arr = new int[26];
 
+        for(char c : s.toCharArray()) {
+            arr[c - 'a']++;
+        }
+
+        return Arrays.toString(arr);
+    }
     public List<List<String>> groupAnagrams(String[] strs) {
         Map<String, List<String>> map = new HashMap<>();
 
-        for(String s : strs) {
+        for(String s :  strs) {
             String key = generateKey(s);
 
-            if(map.containsKey(key)) {
-                map.get(key).add(s);
-            } else {
-                map.put(key, new ArrayList<>(Arrays.asList(s)));
-            }
+            map.computeIfAbsent(key, k -> new ArrayList<>()).add(s);
         }
 
-        List<List<String>> ans = new ArrayList<>();
-
-        for(Map.Entry<String, List<String>> entry : map.entrySet()) {
-            ans.add(entry.getValue());
-        }
-
-        return ans;
+        return new ArrayList<>(map.values());
     }
 }
